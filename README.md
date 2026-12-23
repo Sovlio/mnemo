@@ -2,7 +2,7 @@
 
 **Mnémo transforme tes cours de médecine en fiches, flashcards, QCM et planning de révision.** Application Windows en français, pour les étudiants du PASS à l'externat.
 
-[**Télécharger pour Windows**](https://github.com/Svl550/mnemo/releases/latest/download/Mnemo-Installation.exe) (14 jours d'essai, sans compte ni carte bancaire) · [Acheter une licence, 19 € une seule fois](https://svl.gumroad.com/l/mnemo)
+[**Télécharger pour Windows**](https://github.com/Svl550/mnemo/releases/latest/download/Mnemo-Installation.exe) (7 jours d'essai, sans compte ni carte bancaire) · [Acheter une licence, 29 € une seule fois](https://svl.gumroad.com/l/mnemo)
 
 ![Page d'accueil de Mnémo](images/mnemo-1.png)
 
@@ -23,7 +23,7 @@
 
 ## Questions fréquentes
 
-**C'est un abonnement ?** Non. L'essai dure 14 jours, puis une licence à 19 € débloque la version 1 sans limite de durée. Sans licence, tu gardes l'accès à tes cours et à tes révisions.
+**Combien ça coûte ?** L'essai dure 7 jours, puis une licence à 29 €, payée une seule fois, débloque la version 1 sans limite de durée. Sans licence, tu gardes l'accès à tes cours et à tes révisions.
 
 **Comment marche l'IA ?** Avec ta propre clé gratuite OpenRouter, Google ou Groq. Ces services fixent leurs limites et peuvent les changer. Tu peux aussi utiliser Ollama sur ton ordinateur, ou créer tes cartes à la main.
 
