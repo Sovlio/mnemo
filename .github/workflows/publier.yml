@@ -1,0 +1,25 @@
+name: Publier l'installateur
+
+on:
+  push:
+    branches: [main]
+    paths: ["installateur/VERSION"]
+
+permissions:
+  contents: write
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assembler et vérifier
+        run: |
+          cat installateur/Mnemo-Installation.exe.part* > Mnemo-Installation.exe
+          sha256sum -c installateur/SHA256.txt
+      - name: Créer la version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(tr -d '[:space:]' < installateur/VERSION)"
+          gh release create "$version" Mnemo-Installation.exe installateur/SHA256.txt --title "Mnémo $version" --notes-file installateur/NOTES.md
