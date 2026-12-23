@@ -3,23 +3,41 @@ name: Publier l'installateur
 on:
   push:
     branches: [main]
-    paths: ["installateur/VERSION"]
+    paths: ["installateur/mnemo-app.zip"]
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
   publier:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
-      - name: Assembler et vérifier
+      - name: Préparer l'application
         run: |
-          cat installateur/Mnemo-Installation.exe.part* > Mnemo-Installation.exe
-          sha256sum -c installateur/SHA256.txt
-      - name: Créer la version
+          mkdir app && cd app
+          7z x ../installateur/mnemo-app.zip > /dev/null
+          npm install --no-audit --no-fund
+          mkdir -p public/ocr
+          gunzip -c node_modules/@tesseract.js-data/fra/4.0.0/fra.traineddata.gz > public/ocr/fra.traineddata
+      - name: Créer l'installateur
+        run: cd app && npx electron-builder --win nsis --publish never
+      - name: Vérifier que l'application démarre
+        shell: pwsh
+        run: |
+          $p = Start-Process "app/release/win-unpacked/Mnemo Revisions.exe" "--remote-debugging-port=9377" -PassThru
+          Start-Sleep 12
+          $page = (Invoke-RestMethod http://127.0.0.1:9377/json) | Where-Object type -eq page
+          if ($page.title -notlike "Mn*mo") { throw "L'application ne démarre pas" }
+          Stop-Process -Id $p.Id
+      - name: Publier la version
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version="$(tr -d '[:space:]' < installateur/VERSION)"
-          gh release create "$version" Mnemo-Installation.exe installateur/SHA256.txt --title "Mnémo $version" --notes-file installateur/NOTES.md
+          version="v$(node -p "require('./app/package.json').version")"
+          cd app/release && sha256sum Mnemo-Installation.exe > SHA256.txt && cd ../..
+          gh release create "$version" app/release/Mnemo-Installation.exe app/release/SHA256.txt --title "Mnémo $version" --notes-file installateur/NOTES.md
