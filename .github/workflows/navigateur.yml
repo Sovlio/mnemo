@@ -1,0 +1,37 @@
+name: Version navigateur
+
+on:
+  push:
+    branches: [main]
+    paths: ["installateur/mnemo-app.zip", ".github/workflows/navigateur.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Files
+        run: |
+          unzip -q installateur/mnemo-app.zip -d /tmp/app
+          rm -rf essai
+          cp -r /tmp/app/dist essai
+          cp /tmp/app/LICENCES-TIERCES.txt essai/
+          mkdir /tmp/ocr && cd /tmp/ocr && npm install --no-audit --no-fund @tesseract.js-data/fra@1.0.0
+          gunzip -c node_modules/@tesseract.js-data/fra/4.0.0/fra.traineddata.gz > "$GITHUB_WORKSPACE/essai/ocr/fra.traineddata"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add essai
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "Version navigateur"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

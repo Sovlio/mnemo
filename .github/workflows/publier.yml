@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 jobs:
   publier:
@@ -45,17 +44,3 @@ jobs:
           version="v$(node -p "require('./app/package.json').version")"
           cd app/release && sha256sum Mnemo-Installation.exe > SHA256.txt && cd ../..
           gh release create "$version" app/release/Mnemo-Installation.exe app/release/SHA256.txt --title "Mnémo $version" --notes-file installateur/NOTES.md
-      - name: Mettre en ligne la version navigateur
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git config core.autocrlf false
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          rm -rf essai && cp -r app/dist essai
-          cp app/public/ocr/fra.traineddata essai/ocr/
-          cp app/LICENCES-TIERCES.txt essai/
-          git add essai
-          git diff --cached --quiet || git commit -m "Version navigateur"
-          git pull --rebase origin main && git push origin HEAD:main
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
