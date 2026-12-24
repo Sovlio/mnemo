@@ -1,8 +1,8 @@
 # Mnémo : réviser la médecine et les EDN
 
-**Mnémo transforme tes cours de médecine en fiches, flashcards, QCM et planning de révision.** Application Windows en français, pour les étudiants du PASS à l'externat.
+**Mnémo transforme tes cours de médecine en fiches, flashcards, QCM et planning de révision.** Application en français, dans le navigateur ou sur Windows, pour les étudiants du PASS à l'externat.
 
-[**Télécharger pour Windows**](https://github.com/Sovlio/mnemo/releases/latest/download/Mnemo-Installation.exe) (7 jours d'essai, sans compte ni carte bancaire) · [Acheter une licence, 29 € une seule fois](https://svl.gumroad.com/l/mnemo)
+[**Essayer dans le navigateur**](https://sovlio.github.io/mnemo/essai/), sans rien installer · [Télécharger pour Windows](https://github.com/Sovlio/mnemo/releases/latest/download/Mnemo-Installation.exe) (7 jours d'essai, sans compte ni carte bancaire) · [Acheter une licence, 29 € une seule fois](https://svl.gumroad.com/l/mnemo)
 
 ![Page d'accueil de Mnémo](images/mnemo-1.png)
 
@@ -25,15 +25,15 @@
 
 **Combien ça coûte ?** L'essai dure 7 jours, puis une licence à 29 €, payée une seule fois, débloque la version 1 sans limite de durée. Sans licence, tu gardes l'accès à tes cours et à tes révisions.
 
-**Comment marche l'IA ?** Avec ta propre clé gratuite OpenRouter, Google ou Groq. Ces services fixent leurs limites et peuvent les changer. Tu peux aussi utiliser Ollama sur ton ordinateur, ou créer tes cartes à la main.
+**Comment marche l'IA ?** Un bouton connecte l'IA gratuite d'OpenRouter : il faut un compte gratuit, mais aucune clé à copier. OpenRouter limite les demandes gratuites par jour. Tu peux aussi utiliser tes propres clés, Ollama avec la version Windows, ou créer tes cartes à la main.
 
-**Où vont mes cours ?** Ils restent sur ton ordinateur. Quand tu utilises une IA en ligne, le texte du cours est envoyé au service choisi. N'importe jamais de données de patients.
+**Où vont mes cours ?** Ils restent sur ton appareil. Dans le navigateur, exporte une sauvegarde de temps en temps. Quand tu utilises une IA en ligne, le texte du cours est envoyé au service choisi. N'importe jamais de données de patients.
 
 **L'IA peut-elle se tromper ?** Oui, même avec la double vérification. Garde ton cours comme référence.
 
-**Pourquoi Windows affiche-t-il un avertissement ?** L'application n'est pas signée. Clique sur « Informations complémentaires », puis « Exécuter quand même ». Tu peux comparer l'empreinte du fichier avec `SHA256.txt`.
+**Pourquoi Windows affiche-t-il un avertissement ?** La version Windows n'est pas signée. La version navigateur n'affiche pas cet avertissement. Sinon, clique sur « Informations complémentaires », puis « Exécuter quand même ». Tu peux comparer l'empreinte du fichier avec `SHA256.txt`.
 
-**Mac, iPhone, Android ?** Pas pour le moment.
+**Mac, iPhone, Android ?** Oui, dans le navigateur.
 
 ---
 
