@@ -2,7 +2,7 @@
 
 **Mnémo transforme tes cours de médecine en fiches, flashcards, QCM et planning de révision.** Application Windows en français, pour les étudiants du PASS à l'externat.
 
-[**Télécharger pour Windows**](https://github.com/Svl550/mnemo/releases/latest/download/Mnemo-Installation.exe) (7 jours d'essai, sans compte ni carte bancaire) · [Acheter une licence, 29 € une seule fois](https://svl.gumroad.com/l/mnemo)
+[**Télécharger pour Windows**](https://github.com/Sovlio/mnemo/releases/latest/download/Mnemo-Installation.exe) (7 jours d'essai, sans compte ni carte bancaire) · [Acheter une licence, 29 € une seule fois](https://svl.gumroad.com/l/mnemo)
 
 ![Page d'accueil de Mnémo](images/mnemo-1.png)
 
@@ -37,4 +37,4 @@
 
 ---
 
-Le code de l'application n'est pas public : ce dépôt sert au téléchargement et aux [signalements de bugs](https://github.com/Svl550/mnemo/issues). Voir [LICENCE.txt](LICENCE.txt). Projet indépendant, sans lien avec l'UNESS, les collèges d'enseignants ou les universités.
+Le code de l'application n'est pas public : ce dépôt sert au téléchargement et aux [signalements de bugs](https://github.com/Sovlio/mnemo/issues). Voir [LICENCE.txt](LICENCE.txt). Projet indépendant, sans lien avec l'UNESS, les collèges d'enseignants ou les universités.
